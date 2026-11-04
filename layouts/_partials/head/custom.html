@@ -6,6 +6,43 @@
 <link rel="apple-touch-icon" sizes="180x180" href="{{ (.Fill "180x180 Center png").RelPermalink }}">
 {{- end -}}
 
+{{- /* Language: og:locale, hreflang alternates, and first-visit language detection */ -}}
+{{- $localeParts := split .Language.Locale "-" -}}
+<meta property="og:locale" content="{{ index $localeParts 0 }}{{ with index $localeParts 1 }}_{{ upper . }}{{ end }}">
+
+{{- if and .IsTranslated (not .Params.canonicalUrl) -}}
+    {{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
+        {{- if eq .Language.Name hugo.Sites.Default.Language.Name }}
+<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
+        {{- end -}}
+    {{- end -}}
+{{- end }}
+
+<script>
+    (function () {
+        var key = "preferredLanguage";
+        try {
+            {{- if and .IsHome (eq .Language.Name hugo.Sites.Default.Language.Name) }}
+            // Root home page only: send first-time Portuguese browsers to /pt/
+            var saved = localStorage.getItem(key);
+            if (!saved) {
+                saved = /^pt\b/i.test(navigator.language || "") ? "pt" : "en";
+                localStorage.setItem(key, saved);
+            }
+            if (saved === "pt") {
+                location.replace("{{ with index (where .AllTranslations "Language.Name" "pt") 0 }}{{ .RelPermalink }}{{ end }}");
+            }
+            {{- end }}
+            // Remember the language a visitor picks
+            document.addEventListener("click", function (e) {
+                var link = e.target.closest && e.target.closest("a[data-lang]");
+                if (link) localStorage.setItem(key, link.getAttribute("data-lang"));
+            });
+        } catch (e) {}
+    })();
+</script>
+
 {{- /* SEO additions: robots meta for thin pages and JSON-LD structured data */ -}}
 
 {{- if or (in (slice "taxonomy" "term") .Kind) (eq .Layout "search") -}}
@@ -38,7 +75,7 @@
         "mainEntityOfPage" (dict "@type" "WebPage" "@id" $canonical)
         "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
         "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
-        "inLanguage" (replace (.Params.locale | default "en_US") "_" "-")
+        "inLanguage" .Language.Locale
         "author" $author
         "publisher" $author
     -}}

@@ -1,34 +1,362 @@
 /*
-    You can add your own custom styles here.
+    "Tabby" theme for bonam.cc
+    Palette taken from the tabby-cat favicon: charcoal with a warm amber accent.
+    Bricolage Grotesque for the interface and headings, Literata for article text.
 */
 
-/* Dark mode: near-black palette instead of the theme's default grays */
-:root[data-scheme="dark"] {
-    --body-background: #0d1117;
-    --body-text-color: #9da7b3;
+/* ---------- Tokens ---------- */
 
-    --accent-color: #58a6ff;
-    --accent-color-darker: #79b8ff;
-    --accent-color-text: #0d1117;
+:root {
+    --tabby-bg: #f4f6f8;
+    --tabby-surface: #ffffff;
+    --tabby-border: #dde2e8;
+    --tabby-text: #1b222c;
+    --tabby-muted: #5b6676;
+    --tabby-accent: #9a5b00;
+    --tabby-accent-hover: #7a4800;
+    --tabby-accent-ink: #ffffff;
+    --tabby-accent-soft: rgba(154, 91, 0, 0.1);
+    --tabby-accent-rgb: 154, 91, 0;
 
-    --card-background: #161b22;
-    --card-background-selected: #21262d;
-    --card-text-color-main: #e6edf3;
-    --card-text-color-secondary: #9da7b3;
-    --card-text-color-tertiary: #7d8590;
-    --card-separator-color: rgba(240, 246, 252, 0.1);
-
-    --code-background-color: #1f242c;
-    --code-text-color: #e6edf3;
-    --pre-background-color: #0d1117;
-    --pre-text-color: #e6edf3;
-
-    --table-border-color: #30363d;
-    --tr-even-background-color: #1c2128;
-    --blockquote-background-color: #1c2128;
+    --font-display: "Bricolage Grotesque", var(--sys-font-family), sans-serif;
+    --font-reading: "Literata", Georgia, "Times New Roman", serif;
 }
 
-/* Syntax highlighting hard-codes Monokai's background; match the dark palette */
+:root[data-scheme="dark"] {
+    --tabby-bg: #12161c;
+    --tabby-surface: #1a2029;
+    --tabby-border: #263040;
+    --tabby-text: #e6eaf0;
+    --tabby-muted: #8e9aab;
+    --tabby-accent: #f0b34a;
+    --tabby-accent-hover: #f6c876;
+    --tabby-accent-ink: #12161c;
+    --tabby-accent-soft: rgba(240, 179, 74, 0.12);
+    --tabby-accent-rgb: 240, 179, 74;
+}
+
+/* ---------- Map tokens onto the theme's variables ---------- */
+
+:root,
+:root[data-scheme="dark"] {
+    --body-background: var(--tabby-bg);
+    --body-text-color: var(--tabby-muted);
+
+    --accent-color: var(--tabby-accent);
+    --accent-color-darker: var(--tabby-accent-hover);
+    --accent-color-text: var(--tabby-accent-ink);
+
+    --card-background: var(--tabby-surface);
+    --card-background-selected: var(--tabby-accent-soft);
+    --card-text-color-main: var(--tabby-text);
+    --card-text-color-secondary: var(--tabby-muted);
+    --card-text-color-tertiary: var(--tabby-muted);
+    --card-separator-color: var(--tabby-border);
+
+    --card-border-radius: 12px;
+    --tag-border-radius: 6px;
+
+    /* A 1px ring instead of soft grey shadows, everywhere the theme uses them */
+    --shadow-l1: 0 0 0 1px var(--tabby-border);
+    --shadow-l2: 0 0 0 1px var(--tabby-border);
+    --shadow-l3: 0 0 0 1px var(--tabby-border);
+    --shadow-l4: 0 0 0 1px var(--tabby-border);
+
+    --base-font-family: var(--font-display);
+    --article-font-family: var(--font-reading);
+    --code-font-family: "JetBrains Mono", Menlo, Consolas, monospace;
+    --article-line-height: 1.75;
+
+    --link-background-color: var(--tabby-accent-rgb);
+    --link-background-opacity: 0.18;
+    --link-background-opacity-hover: 0.35;
+
+    --blockquote-background-color: var(--tabby-accent-soft);
+}
+
+:root[data-scheme="dark"] {
+    --code-background-color: #232b36;
+    --code-text-color: #e6eaf0;
+    --pre-background-color: #0e1217;
+    --pre-text-color: #e6eaf0;
+    --table-border-color: var(--tabby-border);
+    --tr-even-background-color: #1e2530;
+}
+
+/* Syntax highlighting hard-codes Monokai's background; match the palette */
 :root[data-scheme="dark"] .chroma {
     background-color: var(--pre-background-color);
+}
+
+/* ---------- Base ---------- */
+
+body {
+    background-color: var(--body-background);
+}
+
+:focus-visible {
+    outline: 2px solid var(--tabby-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Widget, section and mobile table-of-contents titles: sentence case instead of all caps */
+.article-toc-title {
+    text-transform: none !important;
+}
+
+.section-title {
+    text-transform: none;
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--tabby-text);
+}
+
+/* ---------- Sidebar ---------- */
+
+.left-sidebar {
+    .site-name {
+        font-family: var(--font-display);
+        font-size: 2.2rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+
+        a {
+            color: var(--tabby-text);
+        }
+    }
+
+    .site-description {
+        color: var(--tabby-muted);
+    }
+}
+
+.lang-switch {
+    display: inline-flex;
+    align-self: flex-start;
+    width: fit-content;
+    gap: 2px;
+    margin-top: 14px;
+    padding: 3px;
+    border: 1px solid var(--tabby-border);
+    border-radius: 999px;
+
+    a {
+        padding: 4px 12px;
+        border-radius: 999px;
+        color: var(--tabby-muted);
+        font-family: var(--font-display);
+        font-size: 1.3rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-decoration: none;
+
+        &:hover {
+            color: var(--tabby-text);
+        }
+
+        &[aria-current] {
+            background-color: var(--tabby-accent);
+            color: var(--tabby-accent-ink);
+        }
+    }
+}
+
+/* ---------- Home ---------- */
+
+.home-intro {
+    padding-top: 8px;
+}
+
+.home-intro__text {
+    margin: 0;
+    max-width: 20ch;
+    color: var(--tabby-text);
+    font-family: var(--font-display);
+    font-size: unquote("clamp(3rem, 2rem + 2.4vw, 4.6rem)");
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+}
+
+.post-rows {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--tabby-border);
+}
+
+.post-row__link {
+    display: grid;
+    grid-template-columns: 1fr 120px;
+    gap: 28px;
+    align-items: center;
+    padding: 26px 0;
+    border-bottom: 1px solid var(--tabby-border);
+    color: inherit;
+    text-decoration: none;
+
+    &:hover .post-row__title {
+        color: var(--tabby-accent);
+    }
+}
+
+.post-row__title {
+    margin: 0 0 8px;
+    color: var(--tabby-text);
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-wrap: balance;
+    transition: color 0.15s ease;
+}
+
+.post-row__description {
+    display: -webkit-box;
+    margin: 0 0 12px;
+    overflow: hidden;
+    color: var(--tabby-muted);
+    font-family: var(--font-reading);
+    font-size: 1.55rem;
+    line-height: 1.6;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.post-row__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    color: var(--tabby-muted);
+    font-size: 1.35rem;
+}
+
+.post-row__image {
+    width: 120px;
+    height: 120px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+@media (max-width: 640px) {
+    .post-row__link {
+        grid-template-columns: 1fr 72px;
+        gap: 16px;
+        padding: 20px 0;
+    }
+
+    .post-row__title {
+        font-size: 1.9rem;
+    }
+
+    .post-row__image {
+        width: 72px;
+        height: 72px;
+        border-radius: 8px;
+    }
+}
+
+/* ---------- Article ---------- */
+
+.article-details {
+    .article-title {
+        font-family: var(--font-display);
+        font-size: unquote("clamp(2.6rem, 2rem + 1.2vw, 3.4rem)");
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+        text-wrap: balance;
+    }
+
+    .article-subtitle {
+        font-family: var(--font-reading);
+        font-weight: 400;
+    }
+}
+
+.article-category a {
+    padding: 4px 10px;
+    background-color: var(--tabby-accent-soft);
+    color: var(--tabby-accent);
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.article-translations a.link {
+    color: var(--tabby-accent);
+    font-weight: 600;
+}
+
+.article-content {
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: var(--font-display);
+        font-weight: 700;
+        letter-spacing: -0.01em;
+    }
+
+    /* Comfortable measure for prose; code, images and tables keep the full width */
+    > p,
+    > ul,
+    > ol,
+    > blockquote,
+    > h2,
+    > h3,
+    > h4 {
+        max-width: 68ch;
+    }
+
+    blockquote {
+        border-left-color: var(--tabby-accent);
+    }
+}
+
+/* Table of contents: quiet links, amber only for the section being read */
+#TableOfContents {
+    a {
+        color: var(--tabby-muted);
+
+        &:hover {
+            color: var(--tabby-text);
+        }
+    }
+
+    li::marker {
+        color: var(--tabby-muted);
+    }
+
+    li.active-class > a {
+        color: var(--tabby-accent);
+    }
+}
+
+/* ---------- Chrome ---------- */
+
+#dark-mode-toggle {
+    color: var(--tabby-muted);
+}
+
+footer.site-footer {
+    &:before {
+        background: var(--tabby-border);
+    }
+
+    .copyright {
+        color: var(--tabby-muted);
+        font-weight: normal;
+    }
 }

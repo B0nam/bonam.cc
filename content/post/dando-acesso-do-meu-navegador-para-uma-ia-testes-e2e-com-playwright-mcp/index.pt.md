@@ -2,10 +2,10 @@
 title: "Dando acesso do meu navegador para uma IA (Testes E2E com Playwright MCP)"
 date: 2025-07-02T00:38:59+00:00
 slug: "dando-acesso-do-meu-navegador-para-uma-ia-testes-e2e-com-playwright-mcp"
+translationKey: "playwright-mcp"
 description: "Como gerar testes E2E com IA: configure o Playwright MCP no VS Code para o GitHub Copilot controlar o navegador e escrever testes Playwright."
-locale: "pt_BR"
 categories:
-    - "AI"
+    - "IA"
 image: "01-1-gseuzw2va4g5zpj5o8ecdg.png"
 tags:
     - "mcp-server"
@@ -13,7 +13,6 @@ tags:
     - "programação"
     - "ai"
     - "e2e"
-    - "português"
 canonicalUrl: "https://danibonam.medium.com/dando-acesso-do-meu-navegador-para-uma-ia-testes-e2e-com-playwright-mcp-f0ef93edb627"
 mediumUrl: "https://danibonam.medium.com/dando-acesso-do-meu-navegador-para-uma-ia-testes-e2e-com-playwright-mcp-f0ef93edb627"
 sitemap:

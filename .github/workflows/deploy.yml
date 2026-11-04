@@ -116,7 +116,10 @@ jobs:
       - name: Submit sitemap URLs to IndexNow
         run: |
           host=$(echo "${{ needs.deploy.outputs.page_url }}" | sed -E 's#https?://([^/]+)/?.*#\1#')
-          urls=$(curl -sf "https://${host}/sitemap.xml" | grep -o '<loc>[^<]*' | sed 's/<loc>//' | jq -R . | jq -sc .)
+          # sitemap.xml is an index of per-language sitemaps; collect the page URLs from each
+          urls=$(curl -sf "https://${host}/sitemap.xml" | grep -o '<loc>[^<]*' | sed 's/<loc>//' \
+            | while read -r sitemap; do curl -sf "$sitemap" | grep -o '<loc>[^<]*' | sed 's/<loc>//'; done \
+            | jq -R . | jq -sc .)
           payload=$(jq -nc --arg host "$host" --arg key "$INDEXNOW_KEY" --argjson urls "$urls" \
             '{host: $host, key: $key, keyLocation: "https://\($host)/\($key).txt", urlList: $urls}')
           echo "$payload" | jq .

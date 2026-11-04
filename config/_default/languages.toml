@@ -1,0 +1,28 @@
+# English lives at /, Portuguese at /pt/ (files: index.md / index.pt.md)
+[en]
+    label  = "English"
+    locale = "en-us"
+    title  = "Daniel Bonam"
+    weight = 1
+
+    [en.params]
+        description = "Daniel Bonam's blog on software engineering, test automation, AI and smart cities."
+        intro       = "Hi, I'm Daniel. I write about AI, testing and smart cities."
+        readThisIn  = "Read in English"
+
+        [en.params.sidebar]
+            subtitle = "Software engineer writing about tech stuff"
+
+[pt]
+    label  = "Português"
+    locale = "pt-br"
+    title  = "Daniel Bonam"
+    weight = 2
+
+    [pt.params]
+        description = "Blog do Daniel Bonam sobre engenharia de software, testes automatizados, IA e cidades inteligentes."
+        intro       = "Oi, eu sou o Daniel. Escrevo sobre IA, testes e cidades inteligentes."
+        readThisIn  = "Leia em português"
+
+        [pt.params.sidebar]
+            subtitle = "Engenheiro de software escrevendo sobre tecnologia"

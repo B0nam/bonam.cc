@@ -1,0 +1,26 @@
+{{- /* Compact post row: title, description, date and reading time, small square thumbnail */ -}}
+<article class="post-row">
+    <a class="post-row__link" href="{{ .RelPermalink }}">
+        <div class="post-row__body">
+            <h2 class="post-row__title">{{ .Title }}</h2>
+            {{ with .Description }}
+                <p class="post-row__description">{{ . }}</p>
+            {{ end }}
+            <footer class="post-row__meta">
+                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+                <span>{{ T "article.readingTime" .ReadingTime }}</span>
+            </footer>
+        </div>
+
+        {{- $image := partial "helper/image" (dict "Image" .Params.image "Resources" .Resources "Context" .) -}}
+        {{ with $image }}
+            {{ $src := .Permalink }}
+            {{ with .Resource }}
+                {{ if reflect.IsImageResourceProcessable . }}
+                    {{ $src = (.Fill "240x240 Center webp").RelPermalink }}
+                {{ end }}
+            {{ end }}
+            <img class="post-row__image" src="{{ $src }}" width="120" height="120" alt="" loading="lazy">
+        {{ end }}
+    </a>
+</article>

@@ -18,7 +18,14 @@ If no draft was given, ask for the file path or the Markdown text, and do nothin
 - Windows paths like `C:\Users\...\post.md` map to `/mnt/c/Users/.../post.md`.
 - In the repo, run `git status --short` and `git pull --ff-only`. If there are uncommitted changes that aren't yours, stop and ask.
 - Read the whole draft. Note any images it references, local or remote.
-- Detect the language: Portuguese → `pt_BR`, English → `en_US`. Never translate the post.
+- Detect the language. Never translate the post. The site has two language sections:
+
+  | Language | File | Live URL |
+  |---|---|---|
+  | English | `content/post/<slug>/index.md` | `https://bonam.cc/p/<slug>/` |
+  | Portuguese | `content/post/<slug>/index.pt.md` | `https://bonam.cc/pt/p/<slug>/` |
+
+- Ask whether the draft is a translation of an existing post only when it clearly looks like one, for example the same title in the other language. If it is, see `translationKey` below.
 
 ## 2. Fix grammar and spelling
 
@@ -55,13 +62,12 @@ title: "…"
 description: "…"
 date: 2026-01-31T10:00:00-03:00
 slug: "…"
-locale: "pt_BR"
+translationKey: "…"         # only when the post has a translation
 image: "cover.png"          # only when there is a cover
 categories:
     - "AI"
 tags:
     - "playwright"
-    - "português"
 draft: false
 ---
 ```
@@ -70,17 +76,17 @@ draft: false
 - **description:** 120–155 characters, in the post's language. It's shown as the search result snippet, so it should include the main terms people would search for and summarize what the reader learns. No clickbait.
 - **date:** now, from `date -Iseconds`.
 - **slug:** ASCII kebab-case, no accents, keyword-focused, ≤ 60 characters. It must not already exist in `content/post/`.
-- **locale:** `pt_BR` or `en_US`.
-- **categories:** exactly one. Reuse an existing category (`grep -h -A1 '^categories:' content/post/*/index.md`, currently "AI" and "Smart Cities"). Create a new one only if none fits.
-- **tags:** 3–6 lowercase kebab-case tags, reusing existing tags where they fit. Always add the language tag `português` or `english`.
+- **translationKey:** only for a translation pair. Both posts get the same short key (e.g. `fiware`, `playwright-mcp`). If the existing post has none, add it there too; it's part of the same commit. This links the two posts, so the "Leia em português / Read in English" link and the EN | PT switch go to the right page.
+- **categories:** exactly one, named in the post's language. Reuse an existing category (`grep -h -A1 '^categories:' content/post/*/index*.md`). Currently: English "AI", "Smart Cities"; Portuguese "IA", "Cidades Inteligentes". Create a new one only if none fits.
+- **tags:** 3–6 lowercase kebab-case tags, reusing existing tags where they fit. The language is set by the file name, so don't add a language tag.
 - Do **not** set `canonicalUrl`: the blog is the original, and Medium imports from it.
 
-Write the result to `content/post/<slug>/index.md`.
+Write the result to `content/post/<slug>/index.md` (English) or `content/post/<slug>/index.pt.md` (Portuguese).
 
 ## 6. Lint
 
 ```bash
-npx -y markdownlint-cli2 "content/post/<slug>/index.md"
+npx -y markdownlint-cli2 "content/post/<slug>/index*.md"
 ```
 
 The rules are in `.markdownlint-cli2.jsonc`. Fix every issue and re-run until it reports 0 issues. Don't disable rules inline.
@@ -92,26 +98,26 @@ hugo --gc --minify
 ```
 
 - The build must finish with no `ERROR`.
-- `public/p/<slug>/index.html` must exist.
+- `public/p/<slug>/index.html` (English) or `public/pt/p/<slug>/index.html` (Portuguese) must exist.
 - Its `<title>` and `<meta name=description>` must be correct.
 
 ## 8. Publish
 
 ```bash
-git add content/post/<slug>
+git add content/post/
 git commit -m "Add post: <title>"
 git push
 ```
 
 End the commit message with the co-author trailer from the session's attribution instructions. Then follow the deploy with `gh run watch <id> --exit-status`.
 
-Once the deploy succeeds, confirm `curl -s -o /dev/null -w '%{http_code}' https://bonam.cc/p/<slug>/` returns `200`. If the deploy fails, show the failing log lines and fix the cause.
+Once the deploy succeeds, confirm the live URL (from the table in step 1) returns `200` with `curl -s -o /dev/null -w '%{http_code}' <url>`. If the deploy fails, show the failing log lines and fix the cause.
 
 ## 9. Report
 
 Write the report in the user's language, and keep it brief:
 
-- the live URL `https://bonam.cc/p/<slug>/`
+- the live URL
 - the main grammar fixes, as a short list
 - the chosen title, description, category and tags
 - what the lint and organization steps changed, in one line

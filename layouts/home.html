@@ -1,0 +1,22 @@
+{{ define "main" }}
+    {{- $paginator := partial "helper/paginator.html" . -}}
+
+    {{ if not $paginator.HasPrev }}
+        <header class="home-intro">
+            <p class="home-intro__text">{{ site.Params.intro }}</p>
+        </header>
+    {{ end }}
+
+    <section class="post-rows">
+        {{ range $paginator.Pages }}
+            {{ partial "article-list/row" . }}
+        {{ end }}
+    </section>
+
+    {{- partial "pagination.html" . -}}
+    {{- partial "footer/footer" . -}}
+{{ end }}
+
+{{ define "right-sidebar" }}
+    {{ partial "sidebar/right.html" (dict "Context" . "Scope" "homepage") }}
+{{ end }}

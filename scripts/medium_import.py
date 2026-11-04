@@ -3,7 +3,8 @@
 
 Usage: python3 scripts/medium_import.py [--user danibonam] [--force]
 
-Each post becomes content/post/<slug>/index.md, with its images downloaded
+Each post becomes content/post/<slug>/index.md (English) or index.pt.md
+(Portuguese, served under /pt/), with its images downloaded
 next to it. Existing bundles are skipped unless --force is given. Imported
 posts keep canonicalUrl pointing at Medium, since that is where they were
 first published.
@@ -224,7 +225,6 @@ def import_item(item, force):
     body = parser.markdown()
 
     lang = detect_language(body)
-    tags.append("português" if lang == "pt" else "english")
 
     lines = [
         "---",
@@ -232,7 +232,6 @@ def import_item(item, force):
         f"date: {date.isoformat()}",
         f"slug: {yaml_str(slug)}",
         f"description: {yaml_str(summarize(body))}",
-        f"locale: {yaml_str('pt_BR' if lang == 'pt' else 'en_US')}",
     ]
     if cover:
         lines.append(f"image: {yaml_str(cover)}")
@@ -246,7 +245,8 @@ def import_item(item, force):
         "---",
         "",
     ]
-    (bundle / "index.md").write_text("\n".join(lines) + body, encoding="utf-8")
+    filename = "index.pt.md" if lang == "pt" else "index.md"
+    (bundle / filename).write_text("\n".join(lines) + body, encoding="utf-8")
     print(f"wrote {slug} ({lang}, {len(images)} images)")
 
 
