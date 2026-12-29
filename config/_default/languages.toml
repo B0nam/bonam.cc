@@ -21,7 +21,7 @@
 
     [pt.params]
         description = "Blog do Daniel Bonam sobre engenharia de software, testes automatizados, IA e cidades inteligentes."
-        intro       = "Oi, eu sou o Daniel. Escrevo sobre IA, testes e cidades inteligentes."
+        intro       = "Olá, eu gosto muito de tecnologia e eu gosto de escrever sobre o que estou aprendendo. Seja bem vindo."
         readThisIn  = "Leia em português"
 
         [pt.params.sidebar]

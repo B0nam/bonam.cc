@@ -8,6 +8,14 @@
         icon = "brand-github"
 
 [[social]]
+    identifier = "linkedin"
+    name       = "LinkedIn"
+    url        = "https://www.linkedin.com/in/danibonam/"
+
+    [social.params]
+        icon = "brand-linkedin"
+
+[[social]]
     identifier = "medium"
     name       = "Medium"
     url        = "https://medium.com/@danibonam"
