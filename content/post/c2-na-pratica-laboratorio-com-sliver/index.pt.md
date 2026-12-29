@@ -3,6 +3,7 @@ title: "C2 na prática: como hackers controlam centenas de máquinas de uma vez 
 description: "Como frameworks de C2, como o Sliver, controlam centenas de máquinas comprometidas com beacons e listeners. Laboratório prático com Kali e Windows."
 date: 2026-12-29T00:36:16-03:00
 slug: "c2-na-pratica-laboratorio-com-sliver"
+translationKey: "c2-sliver"
 image: "/p/c2-na-pratica-laboratorio-com-sliver/c2-capa.png"
 categories:
     - "Segurança"
