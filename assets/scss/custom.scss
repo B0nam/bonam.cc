@@ -1,6 +1,6 @@
 /*
     "Tabby" theme for bonam.cc
-    Palette taken from the tabby-cat favicon: charcoal with a warm amber accent.
+    Palette taken from the tabby-cat favicon: charcoal with a purple accent.
     Bricolage Grotesque for the interface and headings, Literata for article text.
 */
 
@@ -12,11 +12,11 @@
     --tabby-border: #dde2e8;
     --tabby-text: #1b222c;
     --tabby-muted: #5b6676;
-    --tabby-accent: #9a5b00;
-    --tabby-accent-hover: #7a4800;
+    --tabby-accent: #6d28d9;
+    --tabby-accent-hover: #5b21b6;
     --tabby-accent-ink: #ffffff;
-    --tabby-accent-soft: rgba(154, 91, 0, 0.1);
-    --tabby-accent-rgb: 154, 91, 0;
+    --tabby-accent-soft: rgba(109, 40, 217, 0.1);
+    --tabby-accent-rgb: 109, 40, 217;
 
     --font-display: "Bricolage Grotesque", var(--sys-font-family), sans-serif;
     --font-reading: "Literata", Georgia, "Times New Roman", serif;
@@ -28,11 +28,11 @@
     --tabby-border: #263040;
     --tabby-text: #e6eaf0;
     --tabby-muted: #8e9aab;
-    --tabby-accent: #f0b34a;
-    --tabby-accent-hover: #f6c876;
+    --tabby-accent: #b794f6;
+    --tabby-accent-hover: #d6c2ff;
     --tabby-accent-ink: #12161c;
-    --tabby-accent-soft: rgba(240, 179, 74, 0.12);
-    --tabby-accent-rgb: 240, 179, 74;
+    --tabby-accent-soft: rgba(183, 148, 246, 0.12);
+    --tabby-accent-rgb: 183, 148, 246;
 }
 
 /* ---------- Map tokens onto the theme's variables ---------- */
