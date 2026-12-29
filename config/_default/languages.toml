@@ -7,7 +7,7 @@
 
     [en.params]
         description = "Daniel Bonam's blog on software engineering, test automation, AI and smart cities."
-        intro       = "Hi, I'm Daniel. I write about AI, testing and smart cities."
+        intro       = "Welcome, I like writing about technology."
         readThisIn  = "Read in English"
 
         [en.params.sidebar]
@@ -21,7 +21,7 @@
 
     [pt.params]
         description = "Blog do Daniel Bonam sobre engenharia de software, testes automatizados, IA e cidades inteligentes."
-        intro       = "Olá, eu gosto muito de tecnologia e eu gosto de escrever sobre o que estou aprendendo. Seja bem vindo."
+        intro       = "Seja bem-vindo, gosto de escrever sobre tecnologia"
         readThisIn  = "Leia em português"
 
         [pt.params.sidebar]
